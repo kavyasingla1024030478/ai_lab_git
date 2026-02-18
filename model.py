@@ -1,28 +1,30 @@
-# Linear Regression Example
+# Linear Regression with Feature Scaling
 
 import pandas as pd
 from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import r2_score
 
-# Step 1: Load dataset
+# Load dataset
 data = pd.read_csv("dataset.csv")
 
-# Step 2: Separate input and output
 X = data[['Size']]
 y = data['Price']
 
-# Step 3: Create model
+# Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Train model
 model = LinearRegression()
+model.fit(X_scaled, y)
 
-# Step 4: Train model
-model.fit(X, y)
+# Predict
+predictions = model.predict(X_scaled)
 
-# Step 5: Predict
-predictions = model.predict(X)
-
-# Step 6: Calculate accuracy
+# Accuracy
 accuracy = r2_score(y, predictions)
 
-# Step 7: Print accuracy
-print("Model Accuracy:", accuracy)
+print("Model Accuracy after scaling:", accuracy)
+
 
